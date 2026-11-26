@@ -845,6 +845,30 @@ User.belongsToMany(Group, {
     foreignKey: { allowNull: false, name: 'userId' }
 })
 
+
+const Product = sequelize.define('Product', {
+  quantity: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+  price:    { type: DataTypes.DECIMAL(10, 2), allowNull: false },
+  rating:   { type: DataTypes.FLOAT },
+  views:    { type: DataTypes.BIGINT }
+})
+
+/*
+ * Use DOUBLE(floating point), same format as a JavaScript number, where
+ * approximation or tiny rounding errors don’t matter.
+ *
+ * Use DECIMAL(fixed point), where precision matters.
+ *
+ * Sequelize returns DECIMAL values as strings with most drivers (e.g. "19.99"),
+ * precisely to avoid losing exactness in JS. DOUBLE comes back as a normal JS
+ * number.
+ */
+const Order = sequelize.define('Order', {
+  total:    { type: DataTypes.DECIMAL(10, 2), allowNull: false },
+  latitude: { type: DataTypes.DOUBLE }
+})
+
+
 /**
  * Everything is accessible via a single object. Does not require an active
  * database connection.
@@ -860,4 +884,7 @@ export default {
     Friendship,
     Group,
     UserGroup,
+
+    Product,
+    Order,
 }
