@@ -448,7 +448,7 @@ Schema for `DataTypes.GEOMETRY`:
 
 ## Demo
 
-Check my [repo](https://github.com/techntools/sequelize-to-openapi-demo) for usage of the package. It uses sequelize-typescript.
+Check my [repo](https://github.com/techntools/sequelize-demo-app) for usage of the package. It uses sequelize-typescript.
 
 Visit the OpenAPI documentation powered by [scalar](https://www.scalar.com/)
 
